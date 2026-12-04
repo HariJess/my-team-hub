@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Eye, EyeOff, Save } from "lucide-react";
 import { AvatarCustomizer } from "@/components/AvatarCustomizer";
 import { getMember, ME_ID } from "@/lib/team";
-import type { TeamMember, TileColor } from "@/types";
+import type { TeamMember } from "@/types";
 import { cn } from "@/lib/cn";
 
 export default function MyProfilePage() {
@@ -18,7 +18,6 @@ export default function MyProfilePage() {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    // Backend wiring lands later. For now we just acknowledge locally.
     setSaved(true);
     setTimeout(() => setSaved(false), 1800);
   };
@@ -26,15 +25,26 @@ export default function MyProfilePage() {
   const hidden = draft.location?.visibility === "hidden";
 
   return (
-    <section className="flex min-w-0 flex-col rounded-[var(--radius-panel)] bg-panel p-6 sm:p-10 md:flex-1 md:overflow-y-auto">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-text">My profile</h1>
+    <section
+      className={cn(
+        "flex min-w-0 flex-col rounded-[var(--radius-panel)] bg-panel",
+        // Extra bottom padding on mobile so the fixed bottom nav bar never
+        // sits on top of the Save button or the last form field.
+        "px-5 pb-28 pt-6 sm:p-8",
+        "md:p-10 md:flex-1 md:overflow-y-auto"
+      )}
+    >
+      <header className="mb-6 sm:mb-8">
+        <h1 className="text-2xl font-bold tracking-tight text-text sm:text-3xl">My profile</h1>
         <p className="mt-2 max-w-xl text-sm text-text-muted">
           Edit the information your teammates see on the Hall and on your badge.
         </p>
       </header>
 
-      <form onSubmit={handleSave} className="grid max-w-5xl gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <form
+        onSubmit={handleSave}
+        className="grid max-w-5xl gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]"
+      >
         {/* Avatar column */}
         <div className="space-y-4">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-text-muted">Avatar</h2>
@@ -52,9 +62,9 @@ export default function MyProfilePage() {
             }
           />
 
-          <div className="rounded-[var(--radius-card)] bg-panel-alt p-5">
-            <div className="flex items-center justify-between gap-4">
-              <div>
+          <div className="rounded-[var(--radius-card)] bg-panel-alt p-4 sm:p-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <div className="min-w-0">
                 <p className="text-sm font-semibold text-text">Location visibility</p>
                 <p className="mt-1 text-xs text-text-muted">
                   When hidden, your pin is removed from the team map. You can still see others.
@@ -71,7 +81,7 @@ export default function MyProfilePage() {
                   )
                 }
                 className={cn(
-                  "flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors",
+                  "flex shrink-0 items-center justify-center gap-2 self-start rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:self-auto",
                   hidden
                     ? "bg-chip text-text-muted hover:text-text"
                     : "bg-white text-ink hover:bg-white/90"
@@ -82,7 +92,7 @@ export default function MyProfilePage() {
               </button>
             </div>
             {draft.location && (
-              <p className="mt-3 text-xs text-text-dim">
+              <p className="mt-3 break-words text-xs text-text-dim">
                 Current: {draft.location.label} ({draft.location.latitude.toFixed(3)},{" "}
                 {draft.location.longitude.toFixed(3)})
               </p>
@@ -93,7 +103,7 @@ export default function MyProfilePage() {
         {/* Fields column */}
         <div className="space-y-4">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-text-muted">Identity</h2>
-          <div className="rounded-[var(--radius-card)] bg-panel-alt p-5">
+          <div className="rounded-[var(--radius-card)] bg-panel-alt p-4 sm:p-5">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Full name">
                 <input
@@ -156,13 +166,16 @@ export default function MyProfilePage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3">
+          {/* Save action — full-width on mobile for easier reach, inline on sm+ */}
+          <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
             {saved && (
-              <span className="text-xs text-text-muted" role="status">Changes saved locally</span>
+              <span className="order-2 text-center text-xs text-text-muted sm:order-1 sm:text-left" role="status">
+                Changes saved locally
+              </span>
             )}
             <button
               type="submit"
-              className="flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white/90"
+              className="order-1 flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white/90 sm:order-2"
             >
               <Save size={16} />
               Save profile

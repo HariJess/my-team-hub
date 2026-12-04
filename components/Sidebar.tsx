@@ -21,6 +21,7 @@ export function Sidebar() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState(`https://teammap.local/people/${me.id}`);
   const settingsRef = useRef<HTMLDivElement>(null);
+  const settingsMobileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -31,9 +32,10 @@ export function Sidebar() {
   useEffect(() => {
     if (!settingsOpen) return;
     const onDocClick = (e: MouseEvent) => {
-      if (settingsRef.current && !settingsRef.current.contains(e.target as Node)) {
-        setSettingsOpen(false);
-      }
+      const t = e.target as Node;
+      const insideDesktop = settingsRef.current?.contains(t);
+      const insideMobile = settingsMobileRef.current?.contains(t);
+      if (!insideDesktop && !insideMobile) setSettingsOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSettingsOpen(false);
@@ -57,14 +59,55 @@ export function Sidebar() {
       active ? "bg-chip text-text" : "text-text-muted hover:bg-chip hover:text-text"
     );
 
+  // Dropdown menu — shared between mobile and desktop renderings.
+  const dropdown = (
+    <div
+      role="menu"
+      className={cn(
+        "min-w-[200px] rounded-2xl bg-chip-hover p-1.5 ring-1 ring-white/15",
+        "shadow-[0_18px_40px_-12px_rgba(0,0,0,0.9)]"
+      )}
+    >
+      <Link
+        href="/my-profile"
+        onClick={() => setSettingsOpen(false)}
+        role="menuitem"
+        className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-text transition-colors hover:bg-chip"
+      >
+        <User size={16} />
+        My Profile
+      </Link>
+      <button
+        type="button"
+        onClick={() => setSettingsOpen(false)}
+        role="menuitem"
+        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-text transition-colors hover:bg-chip"
+      >
+        <LogOut size={16} />
+        Log out
+      </button>
+    </div>
+  );
+
   return (
     <>
-      {/* MOBILE — bottom bar: Hall · Badge · LOGO · Profile · QR */}
+      {/* MOBILE — bottom bar: Hall · Badge · LOGO · Settings · QR
+          Settings opens a dropdown (Profile + Logout) above the bar. */}
       <aside className="fixed inset-x-3 bottom-3 z-40 flex h-16 items-center justify-around rounded-[var(--radius-panel)] bg-panel-alt px-3 md:hidden">
-        <Link href="/hall" aria-label="Hall" aria-current={isActive("/hall") ? "page" : undefined} className={iconClass(isActive("/hall"))}>
+        <Link
+          href="/hall"
+          aria-label="Hall"
+          aria-current={isActive("/hall") ? "page" : undefined}
+          className={iconClass(isActive("/hall"))}
+        >
           <Home size={20} strokeWidth={1.75} />
         </Link>
-        <Link href="/my-badge" aria-label="My Badge" aria-current={isActive("/my-badge") ? "page" : undefined} className={iconClass(isActive("/my-badge"))}>
+        <Link
+          href="/my-badge"
+          aria-label="My Badge"
+          aria-current={isActive("/my-badge") ? "page" : undefined}
+          className={iconClass(isActive("/my-badge"))}
+        >
           <IdCard size={20} strokeWidth={1.75} />
         </Link>
         <Link
@@ -74,14 +117,24 @@ export function Sidebar() {
         >
           <span className="text-xs font-bold tracking-tight">TM</span>
         </Link>
-        <Link
-          href="/my-profile"
-          aria-label="My Profile"
-          aria-current={isActive("/my-profile") ? "page" : undefined}
-          className={iconClass(isActive("/my-profile"))}
-        >
-          <User size={20} strokeWidth={1.75} />
-        </Link>
+        <div ref={settingsMobileRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setSettingsOpen((v) => !v)}
+            aria-label="Settings"
+            aria-expanded={settingsOpen}
+            aria-haspopup="menu"
+            className={cn(
+              iconClass(false),
+              settingsOpen && "bg-chip text-text"
+            )}
+          >
+            <Settings size={20} strokeWidth={1.75} />
+          </button>
+          {settingsOpen && (
+            <div className="absolute bottom-full right-0 z-50 mb-2">{dropdown}</div>
+          )}
+        </div>
         <button
           type="button"
           onClick={() => setQrOpen(true)}
@@ -140,33 +193,7 @@ export function Sidebar() {
               <Settings size={20} strokeWidth={1.75} />
             </button>
             {settingsOpen && (
-              <div
-                role="menu"
-                className={cn(
-                  "absolute z-40 min-w-[200px] rounded-2xl bg-chip-hover p-1.5 ring-1 ring-white/15",
-                  "shadow-[0_18px_40px_-12px_rgba(0,0,0,0.9)]",
-                  "bottom-0 left-full ml-3"
-                )}
-              >
-                <Link
-                  href="/my-profile"
-                  onClick={() => setSettingsOpen(false)}
-                  role="menuitem"
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-text transition-colors hover:bg-chip"
-                >
-                  <User size={16} />
-                  My Profile
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setSettingsOpen(false)}
-                  role="menuitem"
-                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-text transition-colors hover:bg-chip"
-                >
-                  <LogOut size={16} />
-                  Log out
-                </button>
-              </div>
+              <div className="absolute bottom-0 left-full z-50 ml-3">{dropdown}</div>
             )}
           </div>
         </div>

@@ -26,35 +26,34 @@ export function AvatarCustomizer({ style, seed, tile, onChange }: Props) {
   };
 
   return (
-    <div className="flex flex-col gap-5 rounded-[var(--radius-card)] bg-panel-alt p-5">
-      <div className="flex items-center gap-5">
+    <div className="flex flex-col gap-5 rounded-[var(--radius-card)] bg-panel-alt p-4 sm:p-5">
+      {/* Avatar + seed — stacks on narrow screens, side-by-side on sm+ */}
+      <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:gap-5">
         <MemberAvatar
           member={{ avatarStyle: style, avatarSeed: seed }}
           tile={tile}
           className="h-24 w-24 shrink-0 rounded-2xl"
         />
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-text-muted">Seed</span>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={seed}
-                onChange={(e) => onChange({ seed: e.target.value })}
-                className="min-w-0 flex-1 rounded-lg bg-chip px-3 py-2 text-sm text-text placeholder:text-text-dim focus:outline-none focus:ring-2 focus:ring-white/20"
-                placeholder="Any text (your name works)"
-              />
-              <button
-                type="button"
-                onClick={randomize}
-                aria-label="Randomize"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-chip text-text transition-colors hover:bg-chip-hover"
-              >
-                <Shuffle size={16} />
-              </button>
-            </div>
-          </label>
-        </div>
+        <label className="block w-full min-w-0 sm:flex-1">
+          <span className="mb-1.5 block text-xs font-medium text-text-muted">Seed</span>
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={seed}
+              onChange={(e) => onChange({ seed: e.target.value })}
+              className="min-w-0 flex-1 rounded-lg bg-chip px-3 py-2 text-sm text-text placeholder:text-text-dim focus:outline-none focus:ring-2 focus:ring-white/20"
+              placeholder="Any text (your name works)"
+            />
+            <button
+              type="button"
+              onClick={randomize}
+              aria-label="Randomize"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-chip text-text transition-colors hover:bg-chip-hover"
+            >
+              <Shuffle size={16} />
+            </button>
+          </div>
+        </label>
       </div>
 
       <div>
