@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Team Map
 
-## Getting Started
+Internal team-visualization platform. Members maintain a profile, generate a local avatar, declare a work location, and appear on a shared map alongside their colleagues.
 
-First, run the development server:
+## Pages
+
+- **`/hall`** — profile panel + team-member list with a list ⇄ map toggle (Leaflet / OpenStreetMap).
+- **`/my-badge`** — digital business card with a scannable QR that links to the member's profile page.
+- **`/my-profile`** — editable identity, avatar customizer (style, seed, tile color), and location-visibility toggle.
+
+## Stack
+
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript 5 · Tailwind CSS v4 · DiceBear (`notionists`) · Leaflet + OpenStreetMap · `qrcode.react` · `lucide-react` + `react-icons`.
+
+Zero paid services. Avatars are generated locally; map tiles come from OpenStreetMap under their Tile Usage Policy.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open <http://localhost:3000>. The root redirects to `/hall`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Status
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The three pages are implemented against a mock team defined in `lib/team.ts`. Authentication, persistence, and the backend are still open — swap `lib/team.ts` for a real data source when it lands.
+# my-team-hub
