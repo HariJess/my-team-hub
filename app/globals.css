@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0c0c0e;
+  --color-panel: #1c1c1f;
+  --color-panel-alt: #141518;
+  --color-card: #19191c;
+  --color-card-active: #2a2a2e;
+  --color-chip: #232327;
+  --color-chip-hover: #2d2d31;
+  --color-text: #ffffff;
+  --color-text-muted: #8e8e93;
+  --color-text-dim: #5f5f63;
+  --color-divider: rgba(255, 255, 255, 0.07);
+
+  --color-tile-cream: #f0e5d7;
+  --color-tile-stone: #dedcda;
+  --color-tile-butter: #f7da63;
+  --color-tile-lilac: #d5c8f5;
+  --color-tile-mint: #b2f0af;
+  --color-tile-sky: #b5dcf6;
+  --color-tile-peach: #f7c9b5;
+  --color-tile-rose: #f6b8c7;
+
+  --radius-panel: 28px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scrollbar: thin and dark */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2a2a2e;
+  border-radius: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Leaflet: dark tiles tweak to blend with the UI */
+.leaflet-container {
+  background: var(--color-panel-alt);
+  font-family: inherit;
+}
+
+/* Teardrop pin rendered via Leaflet DivIcon. The white outline is an SVG
+   path (so the shadow follows the shape); the coloured avatar disk is an
+   HTML element layered on top; status dot sits outside the head, on the
+   right edge. iconAnchor [28, 70] places the tip on the coordinate. */
+.team-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+.team-pin {
+  position: relative;
+  width: 56px;
+  height: 72px;
+  transform-origin: 50% 97%;
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+.team-pin__shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+.team-pin__shape foreignObject > div > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.team-pin--selected {
+  transform: scale(1.18);
+}
+.team-pin--selected .team-pin__shape {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55))
+    drop-shadow(0 5px 14px rgba(0, 0, 0, 0.5));
+}
+
+
+/* Leaflet popup — dark card with a neutral glass-style border from the
+   palette (white at low opacity). !important overrides leaflet.css which
+   is imported inside TeamMap.tsx AFTER globals.css. The tip is a
+   45°-rotated square; styling its right + bottom edges draws the two
+   triangle edges that face outward. */
+.leaflet-popup-content-wrapper {
+  background: #1c1c1f !important;
+  color: #ffffff !important;
+  border-radius: 24px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 20px 52px -14px rgba(0, 0, 0, 0.7) !important;
+  padding: 0 !important;
+}
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 240px !important;
+  font-family: inherit;
+  color: #ffffff;
+}
+.leaflet-popup-tip {
+  background: #1c1c1f !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: none !important;
+}
+.leaflet-popup-close-button {
+  display: none !important;
 }
